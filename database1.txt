@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity"
+    android:orientation="vertical"
+    android:layout_margin="50dp">
+
+    <EditText
+        android:id="@+id/etRoll"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:hint="Enter Roll No"
+        android:ems="10"/>
+    <EditText
+        android:id="@+id/etname"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:hint="Enter Name"
+        android:ems="10"/>
+    <Button
+        android:id="@+id/b1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Insert"
+        android:onClick="insert"/>
+
+    <Button
+        android:id="@+id/b2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Update data"
+        android:onClick="update"/>
+    <Button
+        android:id="@+id/b3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Delete data"
+        android:onClick="delete"/>
+    <Button
+        android:id="@+id/b4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Show data"
+        android:onClick="show"/>
+
+    <TextView
+        android:id="@+id/tvres"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="data---->" />
+
+
+
+</LinearLayout>
+--------------------------------------------------------------------------------------------------------------
+MainActivity.java
+
+package com.example.database;
+import android.database.Cursor;
+import androidx.appcompat.app.AppCompatActivity;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.view.View;
+import android.widget.TextView;
+public class MainActivity extends AppCompatActivity {
+    DBH dbh;
+    EditText et1,et2;
+    Button b1,b2;
+    TextView tv1;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        dbh=new DBH(MainActivity.this);
+        et1=findViewById(R.id.etRoll);
+        et2=findViewById(R.id.etname);
+        b1=findViewById(R.id.b1);
+        b2=findViewById(R.id.b2);
+        tv1=findViewById(R.id.tvres);
+    }
+    public void insert(View v)
+
+    {
+        dbh.ins(et1.getText().toString(),et2.getText().toString());
+    }
+    public void show(View v)
+    {
+        Cursor c=dbh.s();
+        if(c.getCount()!=0)
+        {
+            while(c.moveToNext())
+            {
+               tv1.setText(c.getString(0)+c.getString(1));
+            }
+        }
+
+    }
+
+    public void update(View v)
+    {
+        dbh.up(et1.getText().toString(),et2.getText().toString());
+    }
+    public void delete(View v)
+    {
+        dbh.del(et1.getText().toString(),et2.getText().toString());
+    }
+}
+----------------------------------------------------------------------------------------------
+package com.example.database;
+
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+public class DBH extends SQLiteOpenHelper {
+    public DBH(Context c)
+    {
+        super(c,"db1.db",null,1);
+    }
+    public void onCreate(SQLiteDatabase db)
+    {
+        db.execSQL("create table stud(roll int primary key,name char)");
+    }
+    public void onUpgrade(SQLiteDatabase db,int ov,int nv)
+    {
+        db.execSQL("drop table if exists stud");
+        onCreate(db);
+    }
+    public void ins(String r,String n)
+    {
+        SQLiteDatabase db=this.getWritableDatabase();
+        ContentValues cv=new ContentValues();
+        cv.put("roll",r);
+        cv.put("name",n);
+        db.insert("stud",null,cv);
+        db.close();
+    }
+    public void up(String r,String n)
+    {
+        SQLiteDatabase db=this.getWritableDatabase();
+        ContentValues cv=new ContentValues();
+        cv.put("roll",r);
+        cv.put("name",n);
+        db.update("stud",cv,"roll=?",new String[]{r});
+    }
+    public void del(String r,String n)
+    {
+        SQLiteDatabase db=this.getWritableDatabase();
+        db.delete("stud","roll=?",new String[]{r});
+
+    }
+
+    public Cursor s()
+    {
+        SQLiteDatabase db=this.getWritableDatabase();
+        return (db.rawQuery("select * from stud",null));
+    }
+}

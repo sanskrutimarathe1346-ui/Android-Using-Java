@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Text to Speech application"
+        android:layout_gravity="center_horizontal"
+        android:textSize="30dp"
+        />
+    <EditText
+        android:id="@+id/et"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:hint="Enter your text"
+        android:ems="10"
+        android:textSize="30dp"
+        android:layout_gravity="center_horizontal"/>
+    <Button
+        android:id="@+id/bt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Text to speech"
+        android:layout_gravity="center"
+        android:layout_margin="30dp"/>
+
+</LinearLayout>
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+package com.example.texttospeech;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.speech.tts.TextToSpeech;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+
+import java.util.Locale;
+
+public class MainActivity extends AppCompatActivity {
+    EditText et1;
+    Button btn;
+    TextToSpeech tts;
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        et1=findViewById(R.id.et);
+        btn=findViewById(R.id.bt);
+        tts=new TextToSpeech(MainActivity.this,new TextToSpeech.OnInitListener()
+        {
+          public void onInit(int i)
+          {
+              if(i!=TextToSpeech.ERROR)
+              {
+                  tts.setLanguage(Locale.ENGLISH);
+              }
+          }
+        });
+        btn.setOnClickListener(new View.OnClickListener()
+        {
+            public void onClick(View view)
+            {
+               tts.speak(et1.getText().toString(),TextToSpeech.QUEUE_FLUSH,null);
+            }
+        });
+    }
+}

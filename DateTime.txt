@@ -1,0 +1,172 @@
+<DatePicker
+        android:id="@+id/birth"
+        android:layout_gravity="center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:datePickerMode="spinner"
+        android:calendarViewShown="false"
+        />
+
+
+public class MainActivity extends AppCompatActivity {
+TextView tv;
+DatePicker birth,current;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        tv=findViewById(R.id.tv);
+        birth=findViewById(R.id.birth);
+        current=findViewById(R.id.current);
+
+    }
+    public void oc(View v)
+    {
+       Integer age= (current.getYear())-(birth.getYear());
+       tv.setText(age.toString());
+    }
+}
+---------------------------------------------------------------------------------------------------------------------
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+<TimePicker
+    android:id="@+id/tp"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:timePickerMode="spinner"/>
+    <TextView
+        android:id="@+id/tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hello World!" />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="change time"
+        android:onClick="oc"/>
+
+</LinearLayout>
+
+------------------------------------------------------------------------------------
+public class MainActivity extends AppCompatActivity {
+TimePicker tp;
+TextView tv;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+     tp=findViewById(R.id.tp);
+        tv=findViewById(R.id.tv);
+        tp.setIs24HourView(true);
+
+    }
+    public void oc(View v)
+    {
+        tv.setText(tp.getHour()+ ":"+tp.getMinute());
+    }
+
+}
+--------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------
+!-- Sanskruti --!
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="DatePicker"
+        android:layout_gravity="center_horizontal"
+        android:textSize="30dp"
+         />
+    <DatePicker
+        android:id="@+id/datep"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:datePickerMode="spinner"
+        android:calendarViewShown="false"/>
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="showdate"
+        android:onClick="showdate"/>
+    <TextView
+        android:id="@+id/txt1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:text="Date selected"
+        />
+    <TimePicker
+        android:id="@+id/tpk"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:timePickerMode="spinner"/>
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:onClick="showtime"
+        android:text="showTime"/>
+    <TextView
+        android:id="@+id/txt2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:text="Time selected"
+        />
+
+</LinearLayout>
+-------------------------------------------------------------------------------
+package com.example.datetime;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.widget.DatePicker;
+import android.widget.TextView;
+import android.view.View;
+import android.widget.TimePicker;
+
+public class MainActivity extends AppCompatActivity {
+    DatePicker dtp;
+    TimePicker tpk;
+    TextView tv1,tv2;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        dtp=findViewById(R.id.datep);
+        tpk=findViewById(R.id.tpk);
+        tv1=findViewById(R.id.txt1);
+        tv2=findViewById(R.id.txt2);
+        tpk.setIs24HourView(false);
+
+    }
+    public void showdate(View V)
+    {
+        String res="Date="+dtp.getDayOfMonth()+"\n Month="+dtp.getMonth()+"\n Year="+dtp.getYear();
+        tv1.setText(res);
+    }
+    public void showtime(View v)
+    {
+        String res="Hour="+tpk.getCurrentHour()+"\n Minute="+tpk.getCurrentMinute();
+        tv2.setText(res);
+    }
+
+
+}

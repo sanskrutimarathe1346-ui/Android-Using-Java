@@ -1,0 +1,68 @@
+!---- only paireddevices-----!
+---------------------------------------------------------------------------------
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity"
+    android:orientation="vertical">
+<Button
+        android:id="@+id/lstd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="List Devices"
+        android:onClick="listdevices"/>
+<ListView
+        android:id="@+id/lstview"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+</LinearLayout>
+---------------------------------------------------------------------------
+package com.example.bluetooth;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothClass;
+import android.bluetooth.BluetoothDevice;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
+import android.widget.Toast;
+import java.util.ArrayList;
+import java.util.Set;
+
+public class MainActivity extends AppCompatActivity {
+    BluetoothAdapter ba;
+    ListView lstview;
+    Set<BluetoothDevice> paireddevices;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        ba=BluetoothAdapter.getDefaultAdapter();
+        lstview=findViewById(R.id.lstview);
+    }
+    
+      public void listdevices(View view)
+    {
+       paireddevices=ba.getBondedDevices();
+        ArrayList<String> list=new ArrayList<String>();
+        for(BluetoothDevice b:paireddevices)
+        {
+            list.add(b.getName());
+        }
+        ArrayAdapter adapter=new ArrayAdapter(getApplicationContext(),android.R.layout.simple_list_item_1,list);
+        lstview.setAdapter(adapter);
+    }
+    
+
+}
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>

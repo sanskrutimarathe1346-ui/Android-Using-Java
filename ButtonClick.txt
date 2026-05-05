@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TableLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity"
+    android:padding="50dp">
+    <TableRow>
+    <Button
+        android:id="@+id/bt0"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Button0"
+        android:onClick="BT0"/>
+    <Button
+        android:id="@+id/bt1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Button1"
+        android:onClick="BT1"/>
+        <Button
+            android:id="@+id/bt2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Button2"
+            android:onClick="BT2"/>
+
+    </TableRow>
+    <TableRow>
+        <Button
+            android:id="@+id/bt3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Button3"
+            android:onClick="BT3"/>
+        <Button
+            android:id="@+id/bt4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Button4"
+            android:onClick="BT4"
+            />
+        <Button
+            android:id="@+id/bt5"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Button5"
+            android:onClick="BT5"/>
+
+    </TableRow>
+    <TableRow>
+        <Button
+            android:id="@+id/bt6"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Button6"
+            android:onClick="BT6"/>
+        <Button
+            android:id="@+id/bt7"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Button7"
+            android:onClick="BT7"/>
+        <Button
+            android:id="@+id/bt8"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Button8"
+            android:onClick="BT8"/>
+
+    </TableRow>
+    <TableRow>
+        <Button
+            android:id="@+id/bt9"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Button9"
+            android:onClick="BT9"/>
+        <Button
+            android:id="@+id/sub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Submit"
+            android:onClick="SUBMIT"/>
+        <Button
+            android:id="@+id/clr"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Clear"
+            android:onClick="CLEAR"/>
+
+    </TableRow>
+
+
+  </TableLayout>
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+package com.example.btnclick;
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.*;
+
+public class MainActivity extends AppCompatActivity {
+    Button b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,s,c;
+    String a=null;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        b0=findViewById(R.id.bt0);
+        b1=findViewById(R.id.bt1);
+        b2=findViewById(R.id.bt2);
+        b3=findViewById(R.id.bt3);
+        b4=findViewById(R.id.bt4);
+        b5=findViewById(R.id.bt5);
+        b6=findViewById(R.id.bt6);
+        b7=findViewById(R.id.bt7);
+        b8=findViewById(R.id.bt8);
+        b9=findViewById(R.id.bt9);
+        s=findViewById(R.id.sub);
+        c=findViewById(R.id.clr);
+    }
+    public void BT0(View v)
+    {
+        a=b0.getText().toString();
+    }
+    public void BT1(View v)
+    {
+        a=b1.getText().toString();
+    }
+    public void BT2(View v)
+    {
+        a=b2.getText().toString();
+    }
+    public void BT3(View v)
+    {
+        a=b3.getText().toString();
+    }
+    public void BT4(View v)
+    {
+        a=b4.getText().toString();
+    }
+    public void BT5(View v)
+    {
+        a=b5.getText().toString();
+    }
+    public void BT6(View v)
+    {
+        a=b6.getText().toString();
+    }
+    public void BT7(View v)
+    {
+        a=b7.getText().toString();
+    }
+    public void BT8(View v)
+    {
+        a=b8.getText().toString();
+    }
+    public void BT9(View v)
+    {
+        a=b9.getText().toString();
+    }
+    public void SUBMIT(View v)
+    {
+        Toast.makeText(MainActivity.this, a, Toast.LENGTH_SHORT).show();
+    }
+
+
+}

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    tools:context=".MainActivity">
+    <ImageView
+        android:id="@+id/img"
+        android:layout_width="300dp"
+        android:layout_height="300dp"
+        android:layout_gravity="center"
+        />
+    <Button
+        android:id="@+id/btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_margin="100dp"
+        android:text="Change image" />
+
+</LinearLayout>
+-------------------------------------------------------------------------------------------------------------------------------------
+package com.example.myapplication;
+import androidx.appcompat.app.AppCompatActivity;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ImageView;
+
+public class MainActivity extends AppCompatActivity {
+    Button btn;
+    ImageView iv;
+    boolean flag;
+    int images[]={R.drawable.ic1,R.drawable.ic2,R.drawable.fats};
+    int i;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        btn=(Button) findViewById(R.id.btn);
+        iv=(ImageView)findViewById(R.id.img);
+        flag=true;
+        btn.setOnClickListener(new View.OnClickListener()
+        {
+            public void onClick(View v){
+                iv.setImageResource(images[i]);
+                i++;
+                if(i==3)
+                    i=0;
+            }
+        });
+
+
+    }
+}
+

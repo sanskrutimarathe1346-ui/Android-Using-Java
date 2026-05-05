@@ -1,0 +1,107 @@
+--- !! Tooglebutton by listener----!!
+package com.example.togglebutton;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.widget.CompoundButton;
+import android.widget.Toast;
+import android.widget.ToggleButton;
+
+public class MainActivity extends AppCompatActivity {
+    ToggleButton tb;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        tb=findViewById(R.id.tgbtn);
+        tb.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener()
+        {
+           public void onCheckedChanged(CompoundButton buttonview,boolean ischecked)
+           {
+               if(ischecked)
+               {
+                   Toast.makeText(MainActivity.this, "Bluetooth is on", Toast.LENGTH_LONG).show();
+               }
+               else
+               {
+                   Toast.makeText(MainActivity.this, "Bluetooth is off", Toast.LENGTH_LONG).show();
+               }
+           }
+        });
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------------
+!!! -- using button click ---!!
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity"
+    android:orientation="vertical">
+
+
+
+    <ToggleButton
+        android:id="@+id/tgbtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textOn="F to C"
+        android:textOff="C to F"
+        android:checked="false"
+        />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Submit"
+        android:onClick="showtemp"
+        />
+     <TextView
+         android:id="@+id/txt"
+         android:layout_width="wrap_content"
+         android:layout_height="wrap_content"/>
+
+</LinearLayout>
+------------------------------------------------------------------------
+-------------------------------------------------------------------------
+package com.example.togglebutton;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.CompoundButton;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+import android.widget.ToggleButton;
+
+import org.w3c.dom.Text;
+
+public class MainActivity extends AppCompatActivity {
+    ToggleButton tb;
+    TextView tv;
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        tb=findViewById(R.id.tgbtn);
+        tv=findViewById(R.id.txt);
+    }
+    public void showtemp(View v)
+    {
+        if (tb.isChecked())
+        {
+            tv.setText(tb.getTextOn());
+        }
+        else
+        {
+            tv.setText(tb.getTextOff());
+        }
+    }
+}
